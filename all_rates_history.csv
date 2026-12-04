@@ -313,3 +313,13 @@ HDFC,TT Buying,91.26,2026-12-03,ok
 HDFC,TT Selling,94.56,2026-12-03,ok
 ICICI,TT Buying,91.37,2026-12-03,ok
 ICICI,TT Selling,94.25,2026-12-03,ok
+SBI,"$2,500 to less than $5,000",92.16,2026-12-03,ok
+SBI,"$25,000 to less than $100,000",92.39,2026-12-03,ok
+SBI,"$5,000 to less than $25,000",92.28,2026-12-03,ok
+SBI,"less than $2,500",92.16,2026-12-03,ok
+HDFC,Cash Buying,90.51,2026-12-04,ok
+HDFC,Cash Selling,95.38,2026-12-04,ok
+HDFC,TT Buying,91.29,2026-12-04,ok
+HDFC,TT Selling,94.6,2026-12-04,ok
+ICICI,TT Buying,91.38,2026-12-04,ok
+ICICI,TT Selling,94.25,2026-12-04,ok
