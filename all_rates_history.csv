@@ -347,3 +347,13 @@ SBI,"$2,500 to less than $5,000",91.73,2026-12-08,ok
 SBI,"$25,000 to less than $100,000",91.96,2026-12-08,ok
 SBI,"$5,000 to less than $25,000",91.85,2026-12-08,ok
 SBI,"less than $2,500",91.73,2026-12-08,ok
+HDFC,Cash Buying,89.94,2026-12-09,ok
+HDFC,Cash Selling,94.81,2026-12-09,ok
+HDFC,TT Buying,90.72,2026-12-09,ok
+HDFC,TT Selling,94.03,2026-12-09,ok
+ICICI,TT Buying,91.1,2026-12-09,ok
+ICICI,TT Selling,93.95,2026-12-09,ok
+SBI,"$2,500 to less than $5,000",91.73,2026-12-09,ok
+SBI,"$25,000 to less than $100,000",91.96,2026-12-09,ok
+SBI,"$5,000 to less than $25,000",91.85,2026-12-09,ok
+SBI,"less than $2,500",91.73,2026-12-09,ok
