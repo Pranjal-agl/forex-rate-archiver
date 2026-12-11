@@ -73,8 +73,8 @@ jobs:
 
       - name: Commit archive
         run: |
-          git config user.name  "forex-archiver-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name  "Pranjal-agl"
+          git config user.email "205424652+Pranjal-agl@users.noreply.github.com"
           for p in data all_rates_history.csv dashboard/data.json snapshots/failures; do
             [ -e "$p" ] && git add "$p"
           done
