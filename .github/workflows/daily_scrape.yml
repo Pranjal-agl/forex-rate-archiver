@@ -1,10 +1,15 @@
 name: Daily Forex Scrape
 
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/daily_scrape.yml']
   schedule:
     # 05:23 UTC = 10:53 IST: after HDFC (~09:30 IST) and ICICI (~10:15 IST) publish.
     # Off the hour on purpose; GitHub delays jobs scheduled at :00.
     - cron: "23 5 * * *"
+    # A separate runner gets one recovery window if SBI was unreachable.
+    - cron: "23 11 * * *"
   workflow_dispatch:
     inputs:
       banks:
@@ -20,7 +25,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check-recovery:
+    if: github.event.schedule == '23 11 * * *'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      retry: ${{ steps.health.outputs.retry }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: dashboard
+      - id: health
+        name: Check latest SBI result
+        run: |
+          retry=$(jq 'any(.health_latest[]; .source == "sbi" and .ok == 0 and .error_type == "FetchError")' dashboard/data.json)
+          echo "retry=$retry" >> "$GITHUB_OUTPUT"
+
   scrape:
+    needs: check-recovery
+    if: >-
+      !cancelled() && (needs.check-recovery.result == 'skipped' ||
+      needs.check-recovery.outputs.retry == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
@@ -30,6 +58,8 @@ jobs:
       TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-python@v5
         with:
