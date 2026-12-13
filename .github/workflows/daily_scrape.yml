@@ -1,9 +1,6 @@
 name: Daily Forex Scrape
 
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/daily_scrape.yml']
   schedule:
     # 05:23 UTC = 10:53 IST: after HDFC (~09:30 IST) and ICICI (~10:15 IST) publish.
     # Off the hour on purpose; GitHub delays jobs scheduled at :00.
