@@ -486,8 +486,8 @@ Chart.defaults.font.size = 11;
 
 const BANK_COLORS = { SBI: '#00d4ff', HDFC: '#ff6b35', ICICI: '#a78bfa' };
 const DATA_URLS = [
-  'data.json',
   'https://raw.githubusercontent.com/Pranjal-agl/forex-rate-archiver/main/dashboard/data.json',
+  'data.json', // Pages can lag behind automated archive commits.
 ];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -510,7 +510,7 @@ async function autoLoad() {
         reliability: j.reliability, generated: j.generated_at,
       };
       document.getElementById('upload-zone').classList.add('compact');
-      document.getElementById('upload-title').textContent = 'Live archive loaded · or drop a CSV to inspect another file';
+      document.getElementById('upload-title').textContent = 'Daily bank rates loaded · or drop a CSV to inspect another file';
       return show();
     } catch (e) { /* try next */ }
   }
